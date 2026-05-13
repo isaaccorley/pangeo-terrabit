@@ -1,0 +1,118 @@
+export const meta = {
+  title: 'Terrabit',
+}
+
+<TitleSlide
+  title="Terrabit"
+  subtitle="Binary Embedding Retrieval at Planetary Scale"
+  author="Isaac Corley — Taylor Geospatial"
+  date="Pangeo Showcase · 2026"
+/>
+
+---
+
+<Columns cols={2} gap={5} align="center">
+<div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+
+<Img
+  src="/images/headshot.webp"
+  alt="Isaac Corley"
+  style={{ width: 280, height: 320, borderRadius: 8, objectFit: 'cover', objectPosition: 'center top' }}
+/>
+
+</div>
+<div>
+
+## Isaac Corley
+
+**Director of AI/ML Research** — Taylor Geospatial
+
+- Core maintainer of **TorchGeo** & **SMP**
+- Ph.D. Electrical Engineering — ML, CV, remote sensing
+
+</div>
+</Columns>
+
+---
+
+# Pixel vs Patch Embeddings
+
+<Columns cols={2} gap={4} align="center" ratio="2fr 3fr">
+<div>
+
+<div className="small-table" style={{ fontSize: '0.75em', lineHeight: 1.25 }}>
+
+| | **Patch Embedding** | **Pixel Embedding** |
+|---|---|---|
+| **Output shape** | One vector per patch (e.g. 16x16) | One vector per pixel |
+| **Spatial detail** | Compressed — summarizes patch | High — preserves pixel-level info |
+| **Best for** | Classification, retrieval, generation | Segmentation, change detection |
+| **Context window** | Wide — entire patch context | Narrow — local pixel neighborhood |
+| **Examples** | SatMAE, Clay, DOFA, Prithvi | Presto, SatCLIP, AlphaEarth, TESSERA |
+
+<style>{`.small-table table { font-size: 0.85rem !important; } .small-table th, .small-table td { padding: 6px 8px !important; }`}</style>
+
+</div>
+
+> Most foundation models are moving toward **pixel embeddings** with vision transformers — the spatial compression is worth the richer semantics.
+
+</div>
+<div>
+
+<Video src="/videos/S10_PixelVsPatchEmbedding.webm" title="Pixel vs Patch Embeddings" />
+
+</div>
+</Columns>
+
+<SpeakerNotes>
+An important design choice: pixel embeddings (Presto, SatCLIP) produce one
+vector per pixel — great for dense tasks like segmentation. Patch embeddings
+(SatMAE, Clay, DOFA) compress spatial info into one vector per patch — richer
+semantics, better for classification and retrieval.
+</SpeakerNotes>
+
+---
+
+<Columns cols={2} gap={4} align="center" ratio="2fr 3fr">
+<div>
+
+## Embedding Retrieval
+
+- Encode satellite tiles into **binary vectors**
+- Nearest neighbor search via **Hamming distance**
+- Search **billions** of embeddings in **milliseconds**
+- Powers **isaac.earth/terrabit**
+
+</div>
+<div>
+
+<Video src="/videos/S04_EmbeddingRetrieval.webm" title="Embedding Retrieval" />
+
+</div>
+</Columns>
+
+<SpeakerNotes>
+Binary embedding retrieval: encode a satellite tile into a compact binary vector,
+then find nearest neighbors using Hamming distance.
+</SpeakerNotes>
+
+---
+
+<Embed src="https://isaac.earth/terrabit" clip />
+
+---
+
+<TitleSlide
+  title="Thank You"
+  subtitle="Questions?"
+  author="Isaac Corley · isaac.earth · @isaaccorley"
+  date="Taylor Geospatial"
+>
+  <QRGrid
+    layout="row"
+    size={235}
+    items={[
+      { url: 'https://isaac.earth/terrabit', label: 'isaac.earth/terrabit' },
+    ]}
+  />
+</TitleSlide>
